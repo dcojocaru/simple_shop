@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2 class="section-title">Autentificare administrare</h2>
+  <p class="helper">
+    Folosește credențialele de admin definite în variabilele de mediu.
+  </p>
+  <form method="post" action="/auth/admin/login">
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="password" name="password" placeholder="Parola" required />
+    <button type="submit">Intră în admin</button>
+  </form>
+</section>
+{% endblock %}

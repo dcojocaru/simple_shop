@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2 class="section-title">Bun venit!</h2>
+  <p class="helper">
+    Magazinul nostru de bijuterii 3D printate are produse unice, personalizabile și create local.
+    Mai jos găsești categoriile și produsele disponibile.
+  </p>
+</section>
+
+<section>
+  <h2 class="section-title">Categorii</h2>
+  <div class="grid">
+    {% for category in categories %}
+      <div class="card">
+        <span class="badge">Categoria</span>
+        <h3>{{ category.name }}</h3>
+        <p class="helper">{{ category.description or "Fără descriere" }}</p>
+      </div>
+    {% else %}
+      <div class="card">
+        <p class="helper">Nu există încă categorii. Adaugă din zona de administrare.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Produse disponibile</h2>
+  <div class="grid">
+    {% for product in products %}
+      <div class="card">
+        <span class="badge">Produs 3D</span>
+        <h3>{{ product.name }}</h3>
+        <p class="helper">{{ product.description or "Fără descriere" }}</p>
+        <p class="price">{{ "%.2f"|format(product.price) }} RON</p>
+      </div>
+    {% else %}
+      <div class="card">
+        <p class="helper">Nu există produse active. Verifică zona de administrare.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

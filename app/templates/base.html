@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title or "Simple Shop" }}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f8f7fb;
+      color: #1f1f29;
+    }
+    header {
+      background: #2a2145;
+      color: #fff;
+      padding: 1.5rem 2rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    nav {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+    nav a {
+      color: #f3edff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    main {
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 12px 30px rgba(20, 10, 40, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #f1ecff;
+      color: #5c3dd6;
+      font-size: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2a2145;
+    }
+    form {
+      display: grid;
+      gap: 0.75rem;
+    }
+    input, textarea, select, button {
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #d9d6e8;
+      font-size: 0.95rem;
+    }
+    button {
+      background: #5c3dd6;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #4b31b2;
+    }
+    .helper {
+      font-size: 0.85rem;
+      color: #5b5870;
+    }
+    .section-title {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ title or "Simple Shop" }}</h1>
+    <nav>
+      <a href="/">Catalog</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
